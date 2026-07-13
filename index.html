@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>පරමාණුක ව්‍යූහය | අණුක ලෝකයේ රහස</title>
+<meta name="description" content="කැතෝඩ කිරණවල සිට න්‍යෂ්ටිය දක්වා - පරමාණුක ව්‍යූහය පිළිබඳ අන්තර්ක්‍රියාකාරී රසායන විද්‍යා පාඩම">
+<meta name="theme-color" content="#081420">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Sinhala:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#081420;
+  --bg-1:#0c1f30;
+  --bg-2:#102a3f;
+  --ink-0:#eaf1f5;
+  --ink-1:#a9bccb;
+  --ink-2:#6f889c;
+  --beam:#5eead4;
+  --beam-soft: rgba(94,234,212,0.35);
+  --anode:#f2a65a;
+  --anode-soft: rgba(242,166,90,0.3);
+  --brass:#c98a52;
+  --line: rgba(234,241,245,0.1);
+  --card: rgba(255,255,255,0.035);
+  --card-b: rgba(255,255,255,0.09);
+  --serif: 'Noto Serif Sinhala', serif;
+  --sans: 'Noto Sans Sinhala', sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 700px at 15% -10%, rgba(94,234,212,0.06), transparent 60%),
+    radial-gradient(1000px 600px at 100% 20%, rgba(242,166,90,0.05), transparent 60%),
+    var(--bg-0);
+  color:var(--ink-0);
+  font-family:var(--sans);
+  line-height:1.75;
+  overflow-x:hidden;
+}
+::selection{ background:var(--beam-soft); color:#04211c; }
+
+/* faint scanline texture, cathode-ray tube feel */
+body::before{
+  content:"";
+  position:fixed; inset:0; pointer-events:none; z-index:2;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 2px, transparent 3px);
+  mix-blend-mode:overlay;
+}
+
+/* top beam progress */
+#beam-rail{
+  position:fixed; top:0; left:0; width:100%; height:3px; z-index:100;
+  background:rgba(255,255,255,0.05);
+}
+#beam-fill{
+  height:100%; width:0%;
+  background:linear-gradient(90deg, var(--beam), var(--anode));
+  box-shadow:0 0 12px var(--beam), 0 0 4px var(--anode);
+  transition:width .08s linear;
+}
+
+.wrap{ max-width:920px; margin:0 auto; padding:0 24px; }
+
+/* ---------- NAV EYEBROW ---------- */
+.eyebrow{
+  font-size:.8rem; letter-spacing:.14em; color:var(--beam);
+  display:flex; align-items:center; gap:10px; margin-bottom:14px; font-weight:600;
+}
+.eyebrow .num{
+  font-family:var(--serif); color:var(--anode); font-size:1rem;
+}
+.eyebrow::before{
+  content:""; width:22px; height:1px; background:var(--brass);
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; position:relative; padding:100px 20px 60px;
+}
+.hero-kicker{
+  color:var(--ink-2); letter-spacing:.2em; font-size:.78rem; margin-bottom:22px; font-weight:600;
+}
+.hero h1{
+  font-family:var(--serif); font-weight:800; font-size:clamp(2.4rem, 6vw, 4.6rem);
+  margin:0 0 18px; line-height:1.15;
+  background:linear-gradient(100deg, #fff 10%, var(--beam) 55%, var(--anode) 90%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero p{ color:var(--ink-1); font-size:1.15rem; max-width:560px; margin:0 auto 44px; }
+
+.crt-wrap{ width:min(680px, 90vw); margin-top:10px; }
+.crt-caption{ margin-top:18px; color:var(--ink-2); font-size:.92rem; letter-spacing:.02em; }
+.crt-caption b{ color:var(--anode); font-weight:600; }
+
+.scroll-cue{
+  position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
+  color:var(--ink-2); font-size:.78rem; letter-spacing:.15em; display:flex; flex-direction:column; align-items:center; gap:8px;
+}
+.scroll-cue .chev{ width:10px; height:10px; border-right:2px solid var(--beam); border-bottom:2px solid var(--beam); transform:rotate(45deg); animation:bob 1.8s ease-in-out infinite; }
+@keyframes bob{ 0%,100%{transform:translateY(0) rotate(45deg);} 50%{transform:translateY(6px) rotate(45deg);} }
+
+/* ---------- SECTION SHELL ---------- */
+section.chapter{ padding:96px 0; border-top:1px solid var(--line); position:relative; }
+section.chapter:first-of-type{ border-top:none; }
+
+.chapter h2{
+  font-family:var(--serif); font-weight:700; font-size:clamp(1.6rem,3.6vw,2.3rem);
+  margin:0 0 10px; color:var(--ink-0);
+}
+.chapter .lede{ color:var(--ink-1); font-size:1.05rem; max-width:680px; margin-bottom:36px; }
+
+.grid-2{ display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; }
+@media (max-width:820px){ .grid-2{ grid-template-columns:1fr; } }
+
+.card{
+  background:var(--card); border:1px solid var(--card-b); border-radius:16px;
+  padding:22px 24px; backdrop-filter: blur(6px);
+}
+.card + .card{ margin-top:14px; }
+.card h3{ font-family:var(--serif); font-size:1.05rem; margin:0 0 8px; color:var(--beam); font-weight:600;}
+.card p{ margin:0; color:var(--ink-1); font-size:.98rem; }
+
+.formula{
+  border:1px solid rgba(242,166,90,0.35); background:rgba(242,166,90,0.06);
+  border-radius:14px; padding:18px 20px; margin:18px 0; color:#ffe3c2; font-size:1.02rem;
+  font-family:var(--serif); text-align:center;
+}
+.formula small{ display:block; font-family:var(--sans); color:var(--ink-2); font-size:.78rem; margin-top:6px; }
+
+.pill-row{ display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
+.pill{
+  border:1px solid var(--card-b); background:rgba(255,255,255,0.03); border-radius:999px;
+  padding:8px 16px; font-size:.86rem; color:var(--ink-1);
+}
+.pill b{ color:var(--ink-0); }
+
+/* diagram frame */
+.diagram{
+  border:1px solid var(--card-b); border-radius:18px; background:radial-gradient(120% 140% at 30% 10%, rgba(94,234,212,0.06), transparent 60%), var(--bg-1);
+  padding:18px; display:flex; align-items:center; justify-content:center; min-height:220px;
+}
+.diagram svg{ width:100%; height:auto; overflow:visible; }
+.diagram-cap{ text-align:center; color:var(--ink-2); font-size:.82rem; margin-top:10px; }
+
+/* table (radiation types) */
+.rad-table{ width:100%; border-collapse:collapse; margin-top:10px; }
+.rad-table th, .rad-table td{ text-align:right; padding:12px 14px; border-bottom:1px solid var(--line); font-size:.92rem; }
+.rad-table th{ color:var(--ink-2); font-weight:600; font-size:.8rem; letter-spacing:.05em; }
+.rad-table td:first-child, .rad-table th:first-child{ text-align:right; }
+.rad-table tr td:nth-child(1){ color:var(--ink-0); font-weight:600; font-family:var(--serif); }
+.rad-table tbody tr:hover{ background:rgba(255,255,255,0.02); }
+
+/* timeline dots for scientist mentions */
+.people-row{ display:flex; gap:16px; flex-wrap:wrap; margin-top:22px; }
+.person{
+  flex:1 1 160px; border:1px solid var(--card-b); border-radius:14px; padding:16px; background:rgba(255,255,255,0.02);
+}
+.person .yr{ font-family:var(--serif); color:var(--anode); font-size:1.3rem; font-weight:700; }
+.person .nm{ color:var(--ink-0); font-weight:600; margin-top:4px; }
+.person .ds{ color:var(--ink-2); font-size:.84rem; margin-top:6px; }
+
+/* worked example */
+.worked{
+  border:1px dashed rgba(94,234,212,0.4); border-radius:16px; padding:20px 22px; margin-top:24px;
+  background:rgba(94,234,212,0.04);
+}
+.worked .tag{ color:var(--beam); font-size:.78rem; letter-spacing:.12em; font-weight:700; margin-bottom:10px; }
+.worked .line{ font-family:var(--serif); font-size:1.05rem; margin:6px 0; color:var(--ink-0); }
+.worked .ans{ color:var(--anode); font-weight:700; }
+
+/* ion toggle interactive */
+.ion-box{ display:flex; flex-direction:column; align-items:center; gap:18px; }
+.ion-toggle{
+  display:flex; border:1px solid var(--card-b); border-radius:999px; padding:4px; background:rgba(255,255,255,0.03);
+}
+.ion-toggle button{
+  border:none; background:transparent; color:var(--ink-1); padding:10px 22px; border-radius:999px; font-family:var(--sans);
+  font-size:.92rem; cursor:pointer; transition:all .25s ease;
+}
+.ion-toggle button.active{ background:var(--beam); color:#03231d; font-weight:700; }
+.ion-toggle button.active.anion{ background:var(--anode); color:#3a1f04; }
+
+/* footer */
+footer{ padding:70px 0 90px; text-align:center; color:var(--ink-2); border-top:1px solid var(--line); }
+footer .mark{ font-family:var(--serif); color:var(--beam); font-size:1.1rem; margin-bottom:8px; }
+
+@media (max-width:600px){
+  .rad-table th, .rad-table td{ padding:9px 6px; font-size:.82rem; }
+}
+
+/* reveal on scroll */
+.reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  html{ scroll-behavior:auto; }
+}
+</style>
+</head>
+<body>
+
+<div id="beam-rail"><div id="beam-fill"></div></div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-kicker">අ.පො.ස (උසස් පෙළ) — රසායන විද්‍යාව — ඒකකය 01</div>
+  <h1>පරමාණුක ව්‍යූහය</h1>
+  <p>හිස් නළයක් තුළ දිලිසෙන කිරණයක සිට, පරමාණුවේ හදවතේ සැඟවුණු න්‍යෂ්ටිය දක්වා — විද්‍යාඥයන් පරමාණුවේ රහස කඩින් කඩ හෙළිකළ ආකාරය.</p>
+  <div class="crt-wrap">
+    <div class="diagram" style="min-height:0;">
+      <svg viewBox="0 0 640 220" id="crt-hero">
+        <defs>
+          <linearGradient id="tubeGlass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1c3346"/>
+            <stop offset="1" stop-color="#0e1f2d"/>
+          </linearGradient>
+          <radialGradient id="catGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#5eead4" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- tube body -->
+        <rect x="40" y="60" width="560" height="100" rx="50" fill="url(#tubeGlass)" stroke="#2c4a63" stroke-width="2"/>
+        <!-- cathode -->
+        <circle cx="95" cy="110" r="9" fill="#c98a52" />
+        <text x="95" y="145" fill="#a9bccb" font-size="12" text-anchor="middle" font-family="var(--sans)">කැතෝඩය (−)</text>
+        <!-- anode ring -->
+        <ellipse cx="470" cy="110" rx="10" ry="30" fill="none" stroke="#f2a65a" stroke-width="4"/>
+        <text x="470" y="145" fill="#a9bccb" font-size="12" text-anchor="middle" font-family="var(--sans)">ඇනෝඩය (+)</text>
+        <!-- glow at cathode -->
+        <circle cx="95" cy="110" r="26" fill="url(#catGlow)"/>
+        <!-- fluorescent end -->
+        <rect x="560" y="65" width="8" height="90" fill="#274359"/>
+        <rect id="screenGlow" x="560" y="90" width="6" height="40" fill="#5eead4" opacity="0.85"/>
+        <!-- beam particles -->
+        <g id="beamParticles"></g>
+        <!-- magnet (appears via JS toggle) -->
+        <g id="magnetHint" opacity="0">
+          <rect x="290" y="20" width="70" height="26" rx="4" fill="#7c3aed" opacity="0.85"/>
+          <text x="325" y="38" fill="#fff" font-size="14" text-anchor="middle" font-weight="700">N</text>
+          <rect x="290" y="174" width="70" height="26" rx="4" fill="#dc2626" opacity="0.85"/>
+          <text x="325" y="192" fill="#fff" font-size="14" text-anchor="middle" font-weight="700">S</text>
+        </g>
+      </svg>
+    </div>
+    <div class="crt-caption">විද්‍යුත් විභවයක් යෙදූ විට කැතෝඩයෙන් නිකුත් වන <b>කැතෝඩ කිරණ</b> — විද්‍යුත් ක්ෂේත්‍රයට ලක් කළ විට ඍජු මාර්ගයෙන් අපගමනය වේ.</div>
+  </div>
+  <div class="scroll-cue">පහළට යන්න<div class="chev"></div></div>
+</section>
+
+<div class="wrap">
+
+<!-- ============ 1. CATHODE RAYS ============ -->
+<section class="chapter reveal" id="cathode">
+  <div class="eyebrow"><span class="num">01</span> විසර්ජන නළයේ රහස</div>
+  <h2>කැතෝඩ කිරණ — පරමාණුවේ පළමු ඉඟිය</h2>
+  <p class="lede">අඩු පීඩනයකින් යුත් වායුවක් සහිත විසර්ජන නළයකට ඉතා ඉහළ වෝල්ටීයතාවක් යෙදූ විට, කැතෝඩයේ සිට ඇනෝඩය දෙසට ගමන් කරන අදෘශ්‍යමාන කිරණයක් නිකුත් වේ. මෙය <b>කැතෝඩ කිරණ</b> නම් වේ.</p>
+
+  <div class="grid-2">
+    <div>
+      <div class="card">
+        <h3>සරල රේඛීය ගමන</h3>
+        <p>නළය තුළ තබන ලද අපෝහක වස්තුවක් කැතෝඩයට විරුද්ධ පසින් තියුණු සෙවනැල්ලක් ඇති කරයි — කිරණ ඍජු මාර්ගවල ගමන් කරන බව මින් තහවුරු වේ.</p>
+      </div>
+      <div class="card">
+        <h3>යාන්ත්‍රික බලයක් ඇති කිරීම</h3>
+        <p>නළය තුළ තබන ලද සැහැල්ලු හබල් සකයක් කැතෝඩයේ සිට ඇනෝඩය දෙසට කරකැවේ — කිරණවලට ස්කන්ධයක් හා චාලක ශක්තියක් ඇති බව පෙන්වයි.</p>
+      </div>
+      <div class="card">
+        <h3>ඍණ ආරෝපිත බව</h3>
+        <p>විද්‍යුත් ක්ෂේත්‍රයක් යෙදූ විට කිරණ ධන ඵලකය දෙසට අපගමනය වේ. චුම්බක ක්ෂේත්‍රයකදීද එයට අනුරූප දිශාවට අපගමනය වීම නිසා කිරණ ඍණ ආරෝපිත බව තහවුරු වේ.</p>
+      </div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 300 260">
+        <rect x="20" y="90" width="260" height="80" rx="40" fill="#132537" stroke="#2c4a63" stroke-width="2"/>
+        <circle cx="55" cy="130" r="7" fill="#c98a52"/>
+        <ellipse cx="245" cy="130" rx="7" ry="22" fill="none" stroke="#f2a65a" stroke-width="3"/>
+        <!-- paddle wheel -->
+        <g transform="translate(150,130)">
+          <circle r="16" fill="none" stroke="#5eead4" stroke-width="2"/>
+          <g id="wheel">
+            <line x1="0" y1="-16" x2="0" y2="16" stroke="#5eead4" stroke-width="2"/>
+            <line x1="-16" y1="0" x2="16" y2="0" stroke="#5eead4" stroke-width="2"/>
+          </g>
+        </g>
+        <text x="150" y="200" fill="#a9bccb" font-size="12" text-anchor="middle">යාන්ත්‍රික බලයෙන් කරකැවෙන හබල් සකය</text>
+        <text x="55" y="70" fill="#a9bccb" font-size="12" text-anchor="middle">කැතෝඩය</text>
+        <text x="245" y="70" fill="#a9bccb" font-size="12" text-anchor="middle">ඇනෝඩය</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. THOMSON ============ -->
+<section class="chapter reveal" id="thomson">
+  <div class="eyebrow"><span class="num">02</span> ඉලෙක්ට්‍රෝනය හඳුනාගැනීම</div>
+  <h2>ජේ.ජේ. තොම්සන් සහ ආරෝපණය/ස්කන්ධ අනුපාතය</h2>
+  <p class="lede">විවිධ වායු හා ලෝහමය කැතෝඩ භාවිතා කළද, කැතෝඩ කිරණවල ආරෝපණය/ස්කන්ධ (e/m) අනුපාතය සැමවිටම සමාන විය. මින් තහවුරු වූයේ මේවා සියලුම ද්‍රව්‍යවල පොදු අංගයක් බවයි — 1897 දී තොම්සන් මෙය ඉලෙක්ට්‍රෝනය ලෙස නම් කළේය.</p>
+
+  <div class="formula">e/m = 1.76 × 10<sup>8</sup> C g<sup>-1</sup>
+    <small>තොම්සන් ගණනය කළ ඉලෙක්ට්‍රෝනයේ ආරෝපණය/ස්කන්ධ අනුපාතය</small>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>ප්ලම් පුඩිං ආකෘතිය</h3>
+      <p>1899 දී තොම්සන් පරමාණුව විස්තර කළේ, ධන ලෙස ආරෝපිත ගෝලයක් තුළ ඍණ ඉලෙක්ට්‍රෝන විසිරී පවතින ආකෘතියක් ලෙසිනි — පලතුරු කේක් එකක් තුළ ඇති කිස්මිස් මෙන්.</p>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 220 220">
+        <circle cx="110" cy="110" r="90" fill="#d99b52" opacity="0.55"/>
+        <circle cx="110" cy="110" r="90" fill="none" stroke="#f2a65a" stroke-width="2"/>
+        <g fill="#5eead4">
+          <circle cx="70" cy="80" r="7"/><circle cx="140" cy="70" r="7"/>
+          <circle cx="150" cy="130" r="7"/><circle cx="90" cy="150" r="7"/>
+          <circle cx="110" cy="105" r="7"/><circle cx="60" cy="130" r="7"/>
+          <circle cx="150" cy="95" r="7"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. MILLIKAN ============ -->
+<section class="chapter reveal" id="millikan">
+  <div class="eyebrow"><span class="num">03</span> ඉලෙක්ට්‍රෝනයේ ස්කන්ධය</div>
+  <h2>රොබට් මිලිකන්ගේ තෙල් බින්දු පරීක්ෂණය</h2>
+  <p class="lede">1909 දී මිලිකන් (1868–1953) ඉතා ප්‍රවේශමෙන් සිදුකළ පරීක්ෂණයකින් ඉලෙක්ට්‍රෝනයේ ආරෝපණය නිශ්චිතව සොයාගත්තේය. තොම්සන්ගේ e/m අනුපාතය සමඟ මෙය ඒකාබද්ධ කර ඉලෙක්ට්‍රෝනයේ ස්කන්ධය ගණනය කළ හැකි විය.</p>
+
+  <div class="formula">ඉලෙක්ට්‍රෝන ආරෝපණය = 1.602 × 10<sup>-19</sup> C
+    <small>මිලිකන්ගේ තෙල් බින්දු පරීක්ෂණයෙන් ලද අගය</small>
+  </div>
+  <div class="formula">ඉලෙක්ට්‍රෝන ස්කන්ධය = 1.602×10⁻¹⁹ ÷ 1.76×10⁸ = 9.10 × 10<sup>-28</sup> g
+    <small>ආරෝපණය ÷ (e/m අනුපාතය) = ස්කන්ධය</small>
+  </div>
+
+  <div class="pill-row">
+    <div class="pill">සාපේක්ෂ ස්කන්ධය — <b>1/1837</b> (හයිඩ්‍රජන් පරමාණුවට සාපේක්ෂව)</div>
+    <div class="pill">සාපේක්ෂ ආරෝපණය — <b>-1</b></div>
+  </div>
+</section>
+
+<!-- ============ 4. ANODE / PROTON ============ -->
+<section class="chapter reveal" id="proton">
+  <div class="eyebrow"><span class="num">04</span> ධන කිරණ</div>
+  <h2>ගෝල්ඩ්ස්ටයින්ගේ නාල කිරණ සහ ප්‍රෝටෝනය</h2>
+  <p class="lede">1886 දී යුජන් ගෝල්ඩ්ස්ටයින් සිදුරු සහිත කැතෝඩයක් සහිත විසර්ජන නළයක් භාවිතා කර, ඇනෝඩය දෙසින් කැතෝඩය හරහා ගමන් කරන <b>ධන කිරණ</b> (නාල කිරණ) සොයාගත්තේය. මේවායේ e/m අනුපාතය නළය තුළ ඇති වායුව අනුව වෙනස් වූ අතර, සැහැල්ලුම අගය හයිඩ්‍රජන් වායුවෙන් ලැබුණි — මෙය <b>ප්‍රෝටෝනය</b> ලෙස නම් කරන ලදී.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>ප්‍රෝටෝනයේ ගුණ</h3>
+      <p>ස්කන්ධය 1.6 × 10⁻²⁴ g (හෙවත් 1.007276 u), ආරෝපණය ඉලෙක්ට්‍රෝනයට සමාන නමුත් ප්‍රතිවිරුද්ධ — එනම් +1.602 × 10⁻¹⁹ C. සාපේක්ෂ ආරෝපණය +1 කි.</p>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 300 160">
+        <rect x="20" y="55" width="260" height="50" rx="25" fill="#132537" stroke="#2c4a63" stroke-width="2"/>
+        <rect x="150" y="55" width="4" height="50" fill="#c98a52"/>
+        <circle cx="150" cy="65" r="3" fill="#0c1f30"/><circle cx="150" cy="80" r="3" fill="#0c1f30"/><circle cx="150" cy="95" r="3" fill="#0c1f30"/>
+        <text x="150" y="45" fill="#a9bccb" font-size="11" text-anchor="middle">සිදුරු සහිත කැතෝඩය</text>
+        <circle cx="60" cy="80" r="6" fill="#f2a65a"/>
+        <text x="60" y="122" fill="#a9bccb" font-size="11" text-anchor="middle">ඇනෝඩය</text>
+        <path d="M240 80 L160 80" stroke="#f2a65a" stroke-width="2" marker-end="url(#arrowP)"/>
+        <defs><marker id="arrowP" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f2a65a"/></marker></defs>
+        <text x="200" y="130" fill="#a9bccb" font-size="11" text-anchor="middle">ධන කිරණ → සිදුරු හරහා ගමන් කරයි</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. RADIOACTIVITY ============ -->
+<section class="chapter reveal" id="radioactivity">
+  <div class="eyebrow"><span class="num">05</span> විකිරණශීලීත්වය</div>
+  <h2>බෙකරල් සහ රදර්ෆෝඩ්ගේ නිරීක්ෂණ</h2>
+  <p class="lede">1896 දී හෙන්රි බෙකරල් විකිරණශීලීත්වය සොයාගත්තේය. පසුව අර්නස්ට් රදර්ෆෝඩ් (1871–1973), විකිරණශීලී ද්‍රව්‍යවලින් ආරෝපණයෙන් සහ විනිවිද යාමේ හැකියාවෙන් වෙනස් වූ කිරණ තුනක් නිකුත් වන බව පෙන්වා දුන්නේය — ඇල්ෆා, බීටා සහ ගැමා.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 500 220">
+      <rect x="20" y="90" width="60" height="40" fill="#132537" stroke="#2c4a63" stroke-width="2" rx="4"/>
+      <text x="50" y="146" fill="#a9bccb" font-size="11" text-anchor="middle">විකිරණශීලී ද්‍රව්‍යය</text>
+      <rect x="90" y="95" width="6" height="30" fill="#c98a52"/>
+      <rect x="140" y="30" width="18" height="160" fill="#3a5670" opacity="0.6"/>
+      <text x="149" y="24" fill="#a9bccb" font-size="10" text-anchor="middle">ඊයම් තහඩුව</text>
+      <rect x="330" y="150" width="90" height="18" fill="#7c3aed" opacity="0.85"/>
+      <text x="375" y="163" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">(+)</text>
+      <rect x="330" y="52" width="90" height="18" fill="#dc2626" opacity="0.85"/>
+      <text x="375" y="65" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">(−)</text>
+      <path d="M158 110 L470 60" stroke="#5eead4" stroke-width="2.5"/>
+      <text x="475" y="55" fill="#5eead4" font-size="13" text-anchor="start">β</text>
+      <path d="M158 110 L470 110" stroke="#c9a7ff" stroke-width="2.5"/>
+      <text x="475" y="114" fill="#c9a7ff" font-size="13" text-anchor="start">γ</text>
+      <path d="M158 110 L470 158" stroke="#f2a65a" stroke-width="2.5"/>
+      <text x="475" y="163" fill="#f2a65a" font-size="13" text-anchor="start">α</text>
+      <circle cx="460" y="0" cx="490" cy="180" r="0"/>
+    </svg>
+  </div>
+  <div class="diagram-cap">විද්‍යුත් ක්ෂේත්‍රයක් තුළ α (ධන දෙසට), β (ඍණ දෙසට) සහ γ (අපගමනයක් නොමැතිව) ගමන් කරයි</div>
+
+  <table class="rad-table">
+    <thead><tr><th>කිරණය</th><th>ස්වභාවය</th><th>ආරෝපණය</th><th>විනිවිද යාමේ හැකියාව</th></tr></thead>
+    <tbody>
+      <tr><td>ඇල්ෆා (α)</td><td>He පරමාණු න්‍යෂ්ටිය</td><td>ධන</td><td>අඩුම</td></tr>
+      <tr><td>බීටා (β)</td><td>ඉලෙක්ට්‍රෝන ප්‍රවාහය</td><td>ඍණ</td><td>මධ්‍යම</td></tr>
+      <tr><td>ගැමා (γ)</td><td>විද්‍යුත් චුම්භක තරංග</td><td>උදාසීන</td><td>වැඩිම</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 6. RUTHERFORD GOLD FOIL ============ -->
+<section class="chapter reveal" id="rutherford">
+  <div class="eyebrow"><span class="num">06</span> රත්පත් පරීක්ෂාව 1908–09</div>
+  <h2>රදර්ෆෝඩ්, ගයිගර් සහ මාස්ඩන්ගේ රත්පත් පරීක්ෂණය</h2>
+  <p class="lede">ඉතා තුනී රත් තහඩුවක් හරහා ඇල්ෆා අංශු ප්‍රවාහයක් යැවූ විට, බහුතරය කිසිදු අපගමනයකින් තොරව කෙළින්ම විනිවිද ගියේය. නමුත් සුළු ප්‍රතිශතයක් විශාල කෝණවලින් අපගමනය වූ අතර, ඉතා සුළු ප්‍රමාණයක් ආපසු පරාවර්තනය විය.</p>
+
+  <div class="grid-2">
+    <div class="diagram">
+      <svg viewBox="0 0 320 240">
+        <g fill="#e8c766" opacity="0.85">
+          <circle cx="160" cy="60" r="6"/><circle cx="145" cy="80" r="6"/><circle cx="175" cy="80" r="6"/>
+          <circle cx="160" cy="100" r="6"/><circle cx="130" cy="100" r="6"/><circle cx="190" cy="100" r="6"/>
+          <circle cx="160" cy="120" r="6"/><circle cx="145" cy="140" r="6"/><circle cx="175" cy="140" r="6"/>
+          <circle cx="160" cy="160" r="6"/><circle cx="130" cy="160" r="6"/><circle cx="190" cy="160" r="6"/>
+        </g>
+        <rect x="120" y="40" width="80" height="140" fill="none" stroke="#c98a52" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <!-- straight through rays -->
+        <g stroke="#5eead4" stroke-width="1.6" opacity="0.85">
+          <line x1="10" y1="70" x2="300" y2="70"/>
+          <line x1="10" y1="90" x2="300" y2="90"/>
+          <line x1="10" y1="150" x2="300" y2="150"/>
+          <line x1="10" y1="170" x2="300" y2="170"/>
+        </g>
+        <!-- deflected -->
+        <path d="M10 110 L155 108 L300 40" stroke="#f2a65a" stroke-width="2" fill="none"/>
+        <!-- bounced back -->
+        <path d="M10 130 L150 128 L30 200" stroke="#dc2626" stroke-width="2" fill="none"/>
+        <text x="160" y="24" fill="#a9bccb" font-size="11" text-anchor="middle">රත් තහඩුව</text>
+      </svg>
+    </div>
+    <div>
+      <div class="card">
+        <h3>නිරීක්ෂණය</h3>
+        <p>α අංශුවලින් බහුතරයක් අවම හෝ කිසිදු අපගමනයකින් තොරව විනිවිද ගියේය — පරමාණුව බොහෝ දුරට හිස් අවකාශයක් බව මින් පෙනී ගියේය.</p>
+      </div>
+      <div class="card">
+        <h3>නිගමනය</h3>
+        <p>පරමාණුවේ සම්පූර්ණ ධන ආරෝපණය සහ බොහෝ ස්කන්ධය, පරමාණුව මැදින් ඇති ඉතා කුඩා <b>න්‍යෂ්ටියක</b> කේන්ද්‍රගතව ඇති බව රදර්ෆෝඩ් යෝජනා කළේය. ඉලෙක්ට්‍රෝන ඒ වටා දුරින් කැරකෙයි.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. BOHR MODEL ============ -->
+<section class="chapter reveal" id="bohr">
+  <div class="eyebrow"><span class="num">07</span> රදර්ෆෝඩ්–බෝර් ආකෘතිය</div>
+  <h2>නීල්ස් බෝර්ගේ පරික්‍රමණ මාර්ග</h2>
+  <p class="lede">1913 දී නීල්ස් බෝර් (1885–1962) යෝජනා කළේ, ග්‍රහලෝක සූර්යයා වටා කැරකෙන ආකාරයටම, ඉලෙක්ට්‍රෝන න්‍යෂ්ටිය වටා නිශ්චිත දුරකින් හා නියත වේගයකින් යුත් <b>කක්ෂ (nucleus-shells)</b> තුළ පරිභ්‍රමණය වන බවයි.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 260 260">
+      <circle cx="130" cy="130" r="10" fill="#f2a65a"/>
+      <ellipse cx="130" cy="130" rx="55" ry="55" fill="none" stroke="#2c4a63" stroke-width="1.5"/>
+      <ellipse cx="130" cy="130" rx="95" ry="95" fill="none" stroke="#2c4a63" stroke-width="1.5"/>
+      <circle id="e1" cx="185" cy="130" r="6" fill="#5eead4"/>
+      <circle id="e2" cx="130" cy="35" r="6" fill="#5eead4"/>
+      <circle id="e3" cx="225" cy="130" r="6" fill="#5eead4"/>
+    </svg>
+  </div>
+  <div class="diagram-cap">න්‍යෂ්ටිය වටා නියත කක්ෂවල පරිභ්‍රමණය වන ඉලෙක්ට්‍රෝන — බෝර් ආකෘතිය</div>
+</section>
+
+<!-- ============ 8. MOSELEY / ATOMIC NUMBER ============ -->
+<section class="chapter reveal" id="moseley">
+  <div class="eyebrow"><span class="num">08</span> පරමාණුක අනන්‍යතාව</div>
+  <h2>මොස්ලිගේ සොයාගැනීම — පරමාණුක ක්‍රමාංකය</h2>
+  <p class="lede">හෙන්රි මොස්ලි (1887–1915) සොයාගත්තේ, න්‍යෂ්ටියේ ධන ආරෝපණය ඉලෙක්ට්‍රෝන ඒකක වශයෙන් වැඩි වන බවත්, එක් එක් මූලද්‍රව්‍යයකට ලාක්ෂණික ප්‍රෝටෝන සංඛ්‍යාවක් ඇති බවත්ය. මෙය එම මූලද්‍රව්‍යයේ <b>පරමාණුක ක්‍රමාංකය</b> ලෙස හැඳින්වේ.</p>
+
+  <div class="formula">පරමාණුක ක්‍රමාංකය (Z) = ප්‍රෝටෝන සංඛ්‍යාව = පරමාණුවක ඉලෙක්ට්‍රෝන සංඛ්‍යාව
+    <small>විද්‍යුත් උදාසීන පරමාණුවක ප්‍රෝටෝන හා ඉලෙක්ට්‍රෝන සංඛ්‍යා සමාන වේ</small>
+  </div>
+  <div class="pill-row">
+    <div class="pill">කාබන් — Z = <b>6</b></div>
+    <div class="pill">ඔක්සිජන් — Z = <b>8</b></div>
+    <div class="pill">රත්‍රන් (Au) — Z = <b>79</b></div>
+  </div>
+</section>
+
+<!-- ============ 9. MASS NUMBER / NEUTRON ============ -->
+<section class="chapter reveal" id="massnumber">
+  <div class="eyebrow"><span class="num">09</span> න්‍යෂ්ටියේ බර</div>
+  <h2>ස්කන්ධ ක්‍රමාංකය සහ නියුට්‍රෝනය</h2>
+  <p class="lede">1932 දී ජේම්ස් චැඩ්වික් (1891–1972) නියුට්‍රෝනය සොයාගත්තේය — ආරෝපණයක් නොමැති, ප්‍රෝටෝනයට ආසන්න ස්කන්ධයකින් යුත් අංශුවකි (1.6749×10⁻²⁴ g හෙවත් 1.008665 u). න්‍යෂ්ටියේ ඇති ප්‍රෝටෝන හා නියුට්‍රෝන එකතුව <b>ස්කන්ධ ක්‍රමාංකය</b> නම් වේ.</p>
+
+  <div class="formula">ස්කන්ධ ක්‍රමාංකය (A) = ප්‍රෝටෝන සංඛ්‍යාව (Z) + නියුට්‍රෝන සංඛ්‍යාව</div>
+
+  <div class="worked">
+    <div class="tag">නිදසුන</div>
+    <div class="line">¹⁹⁷Au පරමාණුවක ප්‍රෝටෝන, ඉලෙක්ට්‍රෝන සහ නියුට්‍රෝන සංඛ්‍යා කීයද?</div>
+    <div class="line">ස්කන්ධ ක්‍රමාංකය = 197, පරමාණුක ක්‍රමාංකය (රත්‍රන්) = 79</div>
+    <div class="line">ප්‍රෝටෝන = 79, ඉලෙක්ට්‍රෝන = 79, නියුට්‍රෝන = 197 − 79 = <span class="ans">118</span></div>
+  </div>
+</section>
+
+<!-- ============ 10. ISOTOPES ============ -->
+<section class="chapter reveal" id="isotopes">
+  <div class="eyebrow"><span class="num">10</span> එකම මූලද්‍රව්‍යයේ වෙනස් මුහුණුවර</div>
+  <h2>සමස්ථානික</h2>
+  <p class="lede">සමාන පරමාණුක ක්‍රමාංකයක් (එනම් සමාන ප්‍රෝටෝන සංඛ්‍යාවක්) ඇති, නමුත් වෙනස් නියුට්‍රෝන සංඛ්‍යාවක් සහිත එකම මූලද්‍රව්‍යයේ පරමාණු <b>සමස්ථානික</b> ලෙස හැඳින්වේ.</p>
+
+  <div class="people-row">
+    <div class="person"><div class="yr">¹²C</div><div class="nm">ප්‍රෝටෝන 6 · නියුට්‍රෝන 6</div><div class="ds">බහුලතාවය 98.93%</div></div>
+    <div class="person"><div class="yr">¹³C</div><div class="nm">ප්‍රෝටෝන 6 · නියුට්‍රෝන 7</div><div class="ds">බහුලතාවය 1.07%</div></div>
+    <div class="person"><div class="yr">¹⁴C</div><div class="nm">ප්‍රෝටෝන 6 · නියුට්‍රෝන 8</div><div class="ds">සුළු ප්‍රමාණයක් — විකිරණශීලී</div></div>
+  </div>
+</section>
+
+<!-- ============ 11. AMU ============ -->
+<section class="chapter reveal" id="amu">
+  <div class="eyebrow"><span class="num">11</span> මැනිය නොහැකි තරම් සුලූ ස්කන්ධ</div>
+  <h2>පරමාණුක ස්කන්ධ ඒකකය (u)</h2>
+  <p class="lede">පරමාණු ඉතා කුඩා බැවින්, ඒවායේ ස්කන්ධ පහසුවෙන් සන්සන්දනය කිරීම සඳහා <b>පරමාණුක ස්කන්ධ ඒකකය (u)</b> හඳුන්වා දෙන ලදී — රසායනිකව නොබැඳුණු ¹²C සමස්ථානිකයේ පරමාණුක ස්කන්ධයෙන් හරියටම 1/12 ලෙසිනි.</p>
+
+  <div class="formula">1 u = 1.66054 × 10<sup>-24</sup> g &nbsp;&nbsp;|&nbsp;&nbsp; 1 g = 6.02214 × 10<sup>23</sup> u
+    <small>¹H = 1.0078 u &nbsp;·&nbsp; ¹⁶O = 15.9949 u</small>
+  </div>
+</section>
+
+<!-- ============ 12. AVERAGE ATOMIC MASS ============ -->
+<section class="chapter reveal" id="avgmass">
+  <div class="eyebrow"><span class="num">12</span> මිශ්‍රණයක සාමාන්‍යය</div>
+  <h2>සාපේක්ෂ පරමාණුක ස්කන්ධය</h2>
+  <p class="lede">බොහෝ මූලද්‍රව්‍ය සොබාදහමේ පවතින්නේ සමස්ථානික මිශ්‍රණයක් ලෙසිනි. එබැවින් <b>මධ්‍යක පරමාණුක ස්කන්ධය</b> ගණනය කරනුයේ එක් එක් සමස්ථානිකයේ ස්කන්ධය, එහි ස්වභාවික බහුලතාවයෙන් ගුණකර එකතු කිරීමෙනි.</p>
+
+  <div class="formula">මධ්‍යක පරමාණුක ස්කන්ධය = Σ (සමස්ථානික ස්කන්ධය × භාගික බහුලතාවය)</div>
+
+  <div class="worked">
+    <div class="tag">නිදසුන — කාබන්</div>
+    <div class="line">¹²C (98.93%, 12.00 u) සහ ¹³C (1.07%, 13.00335 u)</div>
+    <div class="line">(0.9893 × 12.00) + (0.0107 × 13.00335) = <span class="ans">12.01 u</span></div>
+  </div>
+</section>
+
+<!-- ============ 13. IONS ============ -->
+<section class="chapter reveal" id="ions">
+  <div class="eyebrow"><span class="num">13</span> ආරෝපිත පරමාණු</div>
+  <h2>අයන — කැටායන සහ ඇනායන</h2>
+  <p class="lede">රසායනික ක්‍රියාවලියකදී පරමාණුවේ න්‍යෂ්ටිය වෙනස් නොවුනද, ඉලෙක්ට්‍රෝන පහසුවෙන් ලබාගත හෝ ඉවත් කළ හැක. පරමාණුවකින් ඉලෙක්ට්‍රෝන ඉවත් වූ විට හෝ ලැබුණු විට සෑදෙන ආරෝපිත අංශුව <b>අයනය</b> නම් වේ.</p>
+
+  <div class="ion-box">
+    <div class="ion-toggle">
+      <button class="active" id="btnCation" onclick="showIon('cation')">කැටායනය (+)</button>
+      <button id="btnAnion" onclick="showIon('anion')">ඇනායනය (−)</button>
+    </div>
+    <div class="diagram" style="width:100%; max-width:420px;">
+      <svg viewBox="0 0 320 160">
+        <circle cx="80" cy="80" r="46" fill="#5eead410" stroke="#5eead4" stroke-width="2"/>
+        <text x="80" y="86" fill="#eaf1f5" font-size="15" text-anchor="middle" font-family="var(--serif)">Na</text>
+        <text x="80" y="140" fill="#a9bccb" font-size="11" text-anchor="middle">11p⁺ · 11e⁻</text>
+        <path d="M135 80 L215 80" stroke="#c98a52" stroke-width="2" marker-end="url(#arrIon)"/>
+        <defs><marker id="arrIon" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c98a52"/></marker></defs>
+        <text id="ionLabel" x="175" y="65" fill="#c98a52" font-size="10" text-anchor="middle">ඉ.ඉවත් කිරීම</text>
+        <circle cx="255" cy="80" r="40" fill="#f2a65a10" stroke="#f2a65a" stroke-width="2"/>
+        <text id="ionSym" x="255" y="86" fill="#eaf1f5" font-size="15" text-anchor="middle" font-family="var(--serif)">Na⁺</text>
+        <text id="ionSub" x="255" y="135" fill="#a9bccb" font-size="11" text-anchor="middle">11p⁺ · 10e⁻</text>
+      </svg>
+    </div>
+    <p style="color:var(--ink-1); max-width:520px; text-align:center; font-size:.95rem;" id="ionCaption">
+      සෝඩියම් පරමාණුවකින් ඉලෙක්ට්‍රෝනයක් ඉවත් කළ විට ප්‍රෝටෝන 11ක් හා ඉලෙක්ට්‍රෝන 10ක් ඇති, +1 ශුද්ධ ආරෝපණයක් සහිත සෝඩියම් කැටායනය (Na⁺) සෑදේ.
+    </p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="mark">◈ පරමාණුක ව්‍යූහය</div>
+  <div>කැතෝඩ කිරණවල සිට න්‍යෂ්ටිය දක්වා — විද්‍යාඥයන් සියවසක් පුරා එකතු කළ සාක්ෂි</div>
+</footer>
+
+<script>
+// ---- top beam progress ----
+const beamFill = document.getElementById('beam-fill');
+function updateBeam(){
+  const h = document.documentElement;
+  const scrolled = h.scrollTop || document.body.scrollTop;
+  const height = (h.scrollHeight || document.body.scrollHeight) - h.clientHeight;
+  const pct = height > 0 ? (scrolled/height)*100 : 0;
+  beamFill.style.width = pct + '%';
+}
+document.addEventListener('scroll', updateBeam, {passive:true});
+updateBeam();
+
+// ---- reveal on scroll ----
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+}, {threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ---- hero CRT beam particle animation ----
+(function(){
+  const g = document.getElementById('beamParticles');
+  const magnet = document.getElementById('magnetHint');
+  const screenGlow = document.getElementById('screenGlow');
+  const NUM = 26;
+  const particles = [];
+  for(let i=0;i<NUM;i++){
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('r', 2.4);
+    c.setAttribute('fill', '#5eead4');
+    c.setAttribute('opacity', 0.9);
+    g.appendChild(c);
+    particles.push({el:c, t: i/NUM});
+  }
+  let bend = 0, bendTarget = 0, dir = 1;
+  setInterval(()=>{
+    dir *= -1;
+    bendTarget = dir * 22;
+  }, 2600);
+
+  function frame(){
+    bend += (bendTarget - bend) * 0.04;
+    magnet.setAttribute('opacity', Math.min(1, Math.abs(bend)/22));
+    particles.forEach(p=>{
+      p.t += 0.006;
+      if(p.t > 1) p.t -= 1;
+      const x = 95 + p.t * (560 - 95);
+      // bend applies mid-tube, tapering at ends
+      const shape = Math.sin(p.t * Math.PI);
+      const y = 110 + bend * shape * (p.t>0.15 && p.t<0.9 ? 1 : 0.2);
+      p.el.setAttribute('cx', x);
+      p.el.setAttribute('cy', y);
+      p.el.setAttribute('opacity', 0.55 + 0.45*Math.sin(p.t*Math.PI));
+    });
+    const glowY = 110 + bend*0.9;
+    screenGlow.setAttribute('y', glowY-20);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+// ---- small paddle wheel spin ----
+(function(){
+  const wheel = document.getElementById('wheel');
+  let a = 0;
+  function spin(){
+    a += 1.4;
+    wheel.setAttribute('transform', 'rotate('+a+')');
+    requestAnimationFrame(spin);
+  }
+  requestAnimationFrame(spin);
+})();
+
+// ---- Bohr electrons orbiting ----
+(function(){
+  const e1 = document.getElementById('e1');
+  const e2 = document.getElementById('e2');
+  const e3 = document.getElementById('e3');
+  let a1=0, a2=0, a3=0;
+  const cx=130, cy=130, r1=55, r2=95, r3=95;
+  function orbit(){
+    a1 += 0.03; a2 += 0.018; a3 += -0.022;
+    e1.setAttribute('cx', cx + r1*Math.cos(a1));
+    e1.setAttribute('cy', cy + r1*Math.sin(a1));
+    e2.setAttribute('cx', cx + r2*Math.cos(a2));
+    e2.setAttribute('cy', cy + r2*Math.sin(a2));
+    e3.setAttribute('cx', cx + r3*Math.cos(a3+2.1));
+    e3.setAttribute('cy', cy + r3*Math.sin(a3+2.1));
+    requestAnimationFrame(orbit);
+  }
+  requestAnimationFrame(orbit);
+})();
+
+// ---- ion toggle ----
+// ---- register service worker (needed for PWA installability) ----
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+
+function showIon(kind){
+  const btnC = document.getElementById('btnCation');
+  const btnA = document.getElementById('btnAnion');
+  const sym = document.getElementById('ionSym');
+  const sub = document.getElementById('ionSub');
+  const lbl = document.getElementById('ionLabel');
+  const cap = document.getElementById('ionCaption');
+  if(kind==='cation'){
+    btnC.classList.add('active'); btnC.classList.remove('anion');
+    btnA.classList.remove('active');
+    sym.textContent = 'Na⁺';
+    sub.textContent = '11p⁺ · 10e⁻';
+    lbl.textContent = 'e⁻ ඉවත් කිරීම';
+    cap.textContent = 'සෝඩියම් පරමාණුවකින් ඉලෙක්ට්‍රෝනයක් ඉවත් කළ විට ප්‍රෝටෝන 11ක් හා ඉලෙක්ට්‍රෝන 10ක් ඇති, +1 ශුද්ධ ආරෝපණයක් සහිත සෝඩියම් කැටායනය (Na⁺) සෑදේ.';
+  } else {
+    btnA.classList.add('active'); btnA.classList.add('anion');
+    btnC.classList.remove('active');
+    sym.textContent = 'Cl⁻';
+    sub.textContent = '17p⁺ · 18e⁻';
+    lbl.textContent = 'e⁻ ලැබීම';
+    cap.textContent = 'ක්ලෝරීන් පරමාණුවක් ඉලෙක්ට්‍රෝනයක් ලබාගත් විට ප්‍රෝටෝන 17ක් හා ඉලෙක්ට්‍රෝන 18ක් ඇති, −1 ශුද්ධ ආරෝපණයක් සහිත ක්ලෝරයිඩ් ඇනායනය (Cl⁻) සෑදේ.';
+  }
+}
+</script>
+</body>
+</html>

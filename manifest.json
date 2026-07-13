@@ -1,0 +1,32 @@
+{
+  "name": "පරමාණුක ව්‍යූහය",
+  "short_name": "පරමාණුව",
+  "description": "කැතෝඩ කිරණවල සිට න්‍යෂ්ටිය දක්වා - පරමාණුක ව්‍යූහය පිළිබඳ අන්තර්ක්‍රියාකාරී රසායන විද්‍යා පාඩම",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#081420",
+  "theme_color": "#081420",
+  "lang": "si",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
